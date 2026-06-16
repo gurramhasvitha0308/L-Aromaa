@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'Aroma - Premium coffeehouse blending classic café culture with modern luxury design. Experience hand-roasted specialty coffee, gourmet bakery, and cozy ambiance.">
+  <title>L'Aroma - Premium Coffeehouse & Artisanal Roastery</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Loading Screen -->
+  <div id="loader-screen" class="loader-screen">
+    <div class="loader-container">
+      <div class="loader-cup">
+        <div class="loader-liquid"></div>
+        <div class="loader-steam-line s1"></div>
+        <div class="loader-steam-line s2"></div>
+        <div class="loader-steam-line s3"></div>
+      </div>
+      <h2 class="loader-text">Roasting the Beans...</h2>
+      <p class="loader-sub">Preparing your premium coffee experience</p>
+    </div>
+  </div>
+
+  <!-- Mouse Glow Effect -->
+  <div id="mouse-glow" class="mouse-glow"></div>
+
+  <!-- Custom Alert Notification -->
+  <div id="notification-toast" class="notification-toast">
+    <span id="toast-message">Item added to cart!</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <span class="logo-accent">L'</span>Aroma
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#showcase" class="nav-link">Featured</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#journey" class="nav-link">Our Story</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reservation" class="nav-link">Book a Table</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Ambient Sound Control Panel -->
+        <div class="ambient-sound-widget" id="sound-widget">
+          <button class="sound-toggle-btn" id="sound-toggle-btn" aria-label="Toggle ambient café sounds">
+            <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+            <svg class="icon-pause hidden" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+            </svg>
+            <span class="sound-label">Ambient Sound</span>
+          </button>
+          <div class="sound-details-panel" id="sound-details-panel">
+            <div class="sound-slider-group">
+              <label for="ambient-volume">Master Volume</label>
+              <input type="range" id="ambient-volume" min="0" max="1" step="0.05" value="0.3">
+            </div>
+            <div class="sound-layers">
+              <label class="layer-control">
+                <input type="checkbox" id="layer-cafe" checked> Cozy Cafe Chatter
+              </label>
+              <label class="layer-control">
+                <input type="checkbox" id="layer-rain" checked> Rainy Window Crackle
+              </label>
+              <label class="layer-control">
+                <input type="checkbox" id="layer-steam"> Espresso Machine Hiss
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Light/Dark Mode Switcher -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="cart-btn-header" id="cart-toggle-btn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <!-- Parallax Canvas Backgrounds -->
+    <canvas id="hero-beans-canvas" class="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+      <span class="hero-tagline">Artisanal Coffee & Roasters</span>
+      <h1 class="hero-title">
+        Freshly Brewed<br>
+        <span class="text-gradient">Happiness</span> In Every Cup
+      </h1>
+      <p class="hero-description">
+        Escape into a sanctuary of warmth, where master baristas craft single-origin beans into sensory masterpieces. Cozy up with your favorite roast today.
+      </p>
+      <div class="hero-actions-container">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#menu" class="btn btn-secondary" onclick="openCartAndOrder()">Order Online</a>
+      </div>
+    </div>
+
+    <!-- Interactive Hero Floating Cup -->
+    <div class="hero-cup-container">
+      <div class="cup-perspective">
+        <img src="espresso_cup.png" alt="Fresh Espresso" class="hero-cup-img" id="hero-cup-interactive">
+        <canvas id="cup-steam-canvas" class="cup-steam-canvas"></canvas>
+      </div>
+      <div class="hero-cup-shadow"></div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="scroll-down-indicator">
+      <span class="scroll-text">Scroll to Discover</span>
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Premium Showcase (3D Product Showcase) -->
+  <section id="showcase" class="showcase-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Barista's Choice</span>
+        <h2 class="section-title">The Masterpiece Selection</h2>
+        <p class="section-subtitle">Exquisite roasts selected for their rich tasting notes and sensory profiles</p>
+      </div>
+
+      <div class="showcase-grid">
+        <!-- 3D Cup Card -->
+        <div class="showcase-card tilt-element" data-product-id="hot-latte">
+          <div class="showcase-img-container">
+            <img src="espresso_cup.png" alt="Artisanal Latte" class="showcase-img">
+            <canvas class="drink-steam-canvas" data-steam-intensity="high"></canvas>
+          </div>
+          <div class="showcase-info">
+            <span class="item-tag">Hot Coffee</span>
+            <h3>Golden Caramel Latte</h3>
+            <p class="item-taste-notes">Tasting Notes: Warm Caramel, Toast, Sweet Vanilla</p>
+            <p class="item-desc">A double espresso of our signature House Blend, steamed creamy whole milk, and home-crafted caramel syrup topped with intricate tulip art.</p>
+            <div class="showcase-action">
+              <span class="showcase-price">₹250</span>
+              <button class="btn btn-small add-to-cart-action-btn" onclick="addToCartDirect('hot-latte', 'Golden Caramel Latte', 250, 'espresso_cup.png', this)">
+                <span class="btn-text">Add to Order</span>
+                <span class="liquid-bg"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Iced Glass Card -->
+        <div class="showcase-card tilt-element" data-product-id="iced-latte-special">
+          <div class="showcase-img-container">
+            <img src="iced_latte.png" alt="Iced Lavender Latte" class="showcase-img">
+          </div>
+          <div class="showcase-info">
+            <span class="item-tag">Iced Coffee</span>
+            <h3>Cold Drip Velvet Latte</h3>
+            <p class="item-taste-notes">Tasting Notes: Dark Cocoa, Berries, Lavender Honey</p>
+            <p class="item-desc">Slow-dripped cold brew infused with local lavender honey, chilled over premium spherical ice and layered with velvet oat cream.</p>
+            <div class="showcase-action">
+              <span class="showcase-price">₹280</span>
+              <button class="btn btn-small add-to-cart-action-btn" onclick="addToCartDirect('iced-latte-special', 'Cold Drip Velvet Latte', 280, 'iced_latte.png', this)">
+                <span class="btn-text">Add to Order</span>
+                <span class="liquid-bg"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Gourmet Selection</span>
+        <h2 class="section-title">Explore Our Curated Menu</h2>
+        <p class="section-subtitle">Crafted with fresh ingredients and roasted beans, customizable to your liking</p>
+      </div>
+
+      <!-- Menu Navigation Tabs -->
+      <div class="menu-tabs-container">
+        <div class="menu-tabs">
+          <button class="menu-tab-btn active" data-category="hot-coffee">Hot Coffee</button>
+          <button class="menu-tab-btn" data-category="iced-coffee">Iced Coffee</button>
+          <button class="menu-tab-btn" data-category="specialty-coffee">Specialty</button>
+          <button class="menu-tab-btn" data-category="teas">Teas</button>
+          <button class="menu-tab-btn" data-category="bakery">Bakery</button>
+          <button class="menu-tab-btn" data-category="desserts">Desserts</button>
+          <button class="menu-tab-btn" data-category="meals">Café Meals</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-grid">
+        <!-- Dynamic Content Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Showcase Carousel -->
+  <section class="carousel-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Pinterest Worthy</span>
+        <h2 class="section-title">Signature Delights</h2>
+        <p class="section-subtitle">Sweets and savories that pair perfectly with our micro-lot single origin beans</p>
+      </div>
+    </div>
+
+    <!-- Infinite Scrolling Carousel Container -->
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carousel-track">
+        <!-- Item 1 -->
+        <div class="carousel-card">
+          <div class="card-glow"></div>
+          <div class="carousel-img-wrapper">
+            <img src="croissant.png" alt="Butter Croissant">
+          </div>
+          <div class="carousel-details">
+            <h3>Flaky Almond Croissant</h3>
+            <p>House baked layers of light, buttery laminations filled with organic almond frangipane.</p>
+            <div class="card-footer">
+              <span class="price">₹220</span>
+              <button class="btn-circle-add" onclick="addToCartDirect('almond-croissant', 'Flaky Almond Croissant', 220, 'croissant.png', this)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="carousel-card">
+          <div class="card-glow"></div>
+          <div class="carousel-img-wrapper">
+            <img src="tiramisu.png" alt="Tiramisu">
+          </div>
+          <div class="carousel-details">
+            <h3>Artisanal Tiramisu</h3>
+            <p>Espresso soaked ladyfingers layered with fresh egg-yolk sabayon and whipped mascarpone cream.</p>
+            <div class="card-footer">
+              <span class="price">₹300</span>
+              <button class="btn-circle-add" onclick="addToCartDirect('tiramisu-slice', 'Artisanal Tiramisu', 300, 'tiramisu.png', this)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="carousel-card">
+          <div class="card-glow"></div>
+          <div class="carousel-img-wrapper">
+            <img src="espresso_cup.png" alt="Affogato">
+            <canvas class="drink-steam-canvas" data-steam-intensity="medium"></canvas>
+          </div>
+          <div class="carousel-details">
+            <h3>Classic Affogato</h3>
+            <p>A double ristretto shot poured over a scoop of premium Madagascar vanilla bean gelato.</p>
+            <div class="card-footer">
+              <span class="price">₹250</span>
+              <button class="btn-circle-add" onclick="addToCartDirect('affogato-classic', 'Classic Affogato', 250, 'espresso_cup.png', this)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="carousel-card">
+          <div class="card-glow"></div>
+          <div class="carousel-img-wrapper">
+            <img src="iced_latte.png" alt="Nitro Cold Brew">
+          </div>
+          <div class="carousel-details">
+            <h3>Nitro Honey Cold Brew</h3>
+            <p>Our 24-hour steeped brew nitrogen-charged to create an incredibly smooth, cascading velvet pour.</p>
+            <div class="card-footer">
+              <span class="price">₹240</span>
+              <button class="btn-circle-add" onclick="addToCartDirect('nitro-honey', 'Nitro Honey Cold Brew', 240, 'iced_latte.png', this)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Coffee Bean Journey -->
+  <section id="journey" class="journey-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Interactive Sourcing</span>
+        <h2 class="section-title">The Journey of the Bean</h2>
+        <p class="section-subtitle">Follow the path of our ethically sourced micro-lot coffee beans from seed to cup</p>
+      </div>
+
+      <div class="journey-timeline-container">
+        <!-- Interactive Step Selector -->
+        <div class="journey-steps-nav">
+          <button class="journey-nav-btn active" data-step="1">
+            <span class="step-num">01</span>
+            <span class="step-label">Planting</span>
+          </button>
+          <button class="journey-nav-btn" data-step="2">
+            <span class="step-num">02</span>
+            <span class="step-label">Harvesting</span>
+          </button>
+          <button class="journey-nav-btn" data-step="3">
+            <span class="step-num">03</span>
+            <span class="step-label">Roasting</span>
+          </button>
+          <button class="journey-nav-btn" data-step="4">
+            <span class="step-num">04</span>
+            <span class="step-label">Grinding</span>
+          </button>
+          <button class="journey-nav-btn" data-step="5">
+            <span class="step-num">05</span>
+            <span class="step-label">Brewing</span>
+          </button>
+        </div>
+
+        <!-- Timeline Steps Display -->
+        <div class="journey-display">
+          <div class="journey-step-content active" id="step-content-1">
+            <div class="journey-info">
+              <h3>Cultivated at High Altitudes</h3>
+              <p>Our beans originate in volcanic soils above 1,500 meters in the high regions of Ethiopia and Colombia. At these altitudes, the climate slows the cherries' growth, allowing rich sugars and complex acidity profiles to develop fully inside the fruit.</p>
+              <div class="journey-meta">
+                <div class="meta-item"><strong>Location:</strong> Sidamo & Huila</div>
+                <div class="meta-item"><strong>Elevation:</strong> 1500m - 2100m</div>
+              </div>
+            </div>
+            <div class="journey-graphic">
+              <!-- Custom Animated SVG or Layout -->
+              <svg viewBox="0 0 200 200" class="journey-svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--caramel-glow)" stroke-width="1" stroke-dasharray="4 4"/>
+                <path d="M100 160 C80 120, 80 80, 100 40 M100 160 C120 120, 120 80, 100 40" fill="none" stroke="var(--caramel)" stroke-width="2" />
+                <path d="M100 100 C70 90, 70 80, 60 85" fill="none" stroke="var(--caramel)" stroke-width="1.5" />
+                <path d="M100 120 C130 110, 130 100, 140 105" fill="none" stroke="var(--caramel)" stroke-width="1.5" />
+                <!-- Leaves -->
+                <path d="M60 85 C55 80, 50 82, 45 80 C50 88, 55 88, 60 85" fill="var(--caramel)" opacity="0.8"/>
+                <path d="M140 105 C145 100, 150 102, 155 100 C150 108, 145 108, 140 105" fill="var(--caramel)" opacity="0.8"/>
+                <circle cx="100" cy="40" r="5" fill="var(--caramel)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="journey-step-content" id="step-content-2">
+            <div class="journey-info">
+              <h3>Hand-Selected Cherry Picking</h3>
+              <p>Strictly selected by hand, local farmers pick only the cherries that have reached peak deep-red ripeness. Green and over-ripe cherries are filtered out, guaranteeing that only high-brix cherries enter the washing channels.</p>
+              <div class="journey-meta">
+                <div class="meta-item"><strong>Harvest Method:</strong> 100% Selective Hand-Pick</div>
+                <div class="meta-item"><strong>Quality check:</strong> Density float sorting</div>
+              </div>
+            </div>
+            <div class="journey-graphic">
+              <svg viewBox="0 0 200 200" class="journey-svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--caramel-glow)" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="100" cy="100" r="25" fill="none" stroke="var(--caramel)" stroke-width="2"/>
+                <!-- Ripe Cherries -->
+                <circle cx="90" cy="95" r="8" fill="#c0392b" />
+                <circle cx="110" cy="90" r="8" fill="#e74c3c" />
+                <circle cx="100" cy="110" r="8" fill="#962d22" />
+                <path d="M90 95 Q100 80 100 70 M110 90 Q100 80 100 70" fill="none" stroke="var(--caramel)" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="journey-step-content" id="step-content-3">
+            <div class="journey-info">
+              <h3>Artisanal Micro-Batch Roasting</h3>
+              <p>Roasted locally in custom cast-iron drums. We monitor thermodynamic curves to catch the "first crack" at the precise split second, preserving bright floral acidity, fruit notes, and caramelizing the natural bean sugars without burning.</p>
+              <div class="journey-meta">
+                <div class="meta-item"><strong>Roaster Type:</strong> Cast-Iron Drum</div>
+                <div class="meta-item"><strong>Style:</strong> Light-Medium Specialty</div>
+              </div>
+            </div>
+            <div class="journey-graphic">
+              <svg viewBox="0 0 200 200" class="journey-svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--caramel-glow)" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- Rotating gear drum -->
+                <g class="roaster-spin-element">
+                  <circle cx="100" cy="100" r="35" fill="none" stroke="var(--caramel)" stroke-width="3" stroke-dasharray="10 6"/>
+                  <path d="M100 65 L100 135 M65 100 L135 100" stroke="var(--caramel)" stroke-width="1.5" />
+                </g>
+                <!-- Flames below -->
+                <path d="M80 150 Q90 135 100 150 Q110 135 120 150" fill="none" stroke="var(--caramel)" stroke-width="3"/>
+                <!-- Roasted beans inside -->
+                <ellipse cx="100" cy="100" rx="8" ry="5" fill="var(--espresso)" transform="rotate(30, 100, 100)" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="journey-step-content" id="step-content-4">
+            <div class="journey-info">
+              <h3>Precision Flat-Burr Grinding</h3>
+              <p>Ground seconds before extraction using flat ceramic burrs. Flat burrs ensure high particle uniformity and prevent friction heat, locking in volatile aromas. Grind size is dialed in hourly based on room temperature and humidity.</p>
+              <div class="journey-meta">
+                <div class="meta-item"><strong>Burr Set:</strong> 98mm Flat Ceramic</div>
+                <div class="meta-item"><strong>Tolerance:</strong> Micron scale precision</div>
+              </div>
+            </div>
+            <div class="journey-graphic">
+              <svg viewBox="0 0 200 200" class="journey-svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--caramel-glow)" stroke-width="1" stroke-dasharray="4 4"/>
+                <g class="burr-spin-1">
+                  <polygon points="100,75 80,105 120,105" fill="none" stroke="var(--caramel)" stroke-width="2"/>
+                </g>
+                <g class="burr-spin-2">
+                  <polygon points="100,125 80,95 120,95" fill="none" stroke="var(--caramel)" stroke-width="2" opacity="0.6"/>
+                </g>
+                <circle cx="100" cy="100" r="10" fill="var(--caramel)"/>
+                <!-- Falling grounds -->
+                <circle cx="95" cy="140" r="1.5" fill="var(--caramel)"/>
+                <circle cx="100" cy="145" r="1.5" fill="var(--caramel)"/>
+                <circle cx="105" cy="138" r="1.5" fill="var(--caramel)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="journey-step-content" id="step-content-5">
+            <div class="journey-info">
+              <h3>Perfect Golden Ratio Extraction</h3>
+              <p>We extract at a precise water temperature of 93.5°C using triple-filtered water, maintaining a perfect extraction yield of 18-22%. The final pour preserves the bright, sweet, and aromatic compounds that make each cup unique.</p>
+              <div class="journey-meta">
+                <div class="meta-item"><strong>Extraction Temp:</strong> 93.5°C</div>
+                <div class="meta-item"><strong>Ratio:</strong> 1:16 Specialty Rule</div>
+              </div>
+            </div>
+            <div class="journey-graphic">
+              <svg viewBox="0 0 200 200" class="journey-svg">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="var(--caramel-glow)" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- Chemex Outline -->
+                <path d="M70 50 L130 50 L115 100 L130 150 L70 150 L85 100 Z" fill="none" stroke="var(--caramel)" stroke-width="2"/>
+                <!-- Dripping coffee -->
+                <path d="M100 100 L100 135" stroke="var(--caramel)" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Coffee pool -->
+                <path d="M75 145 Q100 140 125 145 L127 150 L73 150 Z" fill="var(--caramel)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us, Sourcing & Baristas Section -->
+  <section class="about-section">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-text-content">
+          <span class="section-tag">Since 2018</span>
+          <h2 class="section-title">Rooted in Passion, Crafted with Honor</h2>
+          <p class="about-body">
+            L'Aroma was born from a simple desire: to create a home away from home where the ritual of coffee is treated with absolute reverence. We work directly with family-owned farms across the equatorial belt, ensuring fair wages, ethical agricultural practices, and the finest beans.
+          </p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Direct Trade</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">85+</span>
+              <span class="stat-label">Cupping Score</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">6</span>
+              <span class="stat-label">Sourcing Estates</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-image-wrapper">
+          <div class="about-image-frame">
+            <img src="cafe_hero_bg.png" alt="Barista pulling shot" class="about-main-img">
+            <div class="badge-overlay">
+              <svg viewBox="0 0 100 100" width="80" height="80">
+                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+                <text font-size="8.5" font-weight="700" fill="var(--cream)" letter-spacing="1">
+                  <textPath href="#circlePath">
+                    ARTISANAL ROASTERY • L'AROMA COFFEE • 
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery (Pinterest Style Masonry Layout) -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Cozy Spaces</span>
+        <h2 class="section-title">Vibe Check</h2>
+        <p class="section-subtitle">Catch a glimpse of our aesthetic environment, specialty brews, and delicious snacks</p>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="gallery-masonry">
+        <div class="masonry-item item-vertical" onclick="openLightbox(this)">
+          <img src="cafe_hero_bg.png" alt="Cozy Café Ambiance" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Ambiance</span>
+          </div>
+        </div>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="espresso_cup.png" alt="Perfect Rosetta Art" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Latte Art</span>
+          </div>
+        </div>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="croissant.png" alt="Flaky Pastries" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Bakery</span>
+          </div>
+        </div>
+        <div class="masonry-item item-vertical" onclick="openLightbox(this)">
+          <img src="iced_latte.png" alt="Layered Chilled Drinks" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Chilled Brew</span>
+          </div>
+        </div>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="tiramisu.png" alt="Chocolate Tiramisu Slice" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Desserts</span>
+          </div>
+        </div>
+        <div class="masonry-item" onclick="openLightbox(this)">
+          <img src="coffee_beans.png" alt="Fresh Roasted Coffee Beans" loading="lazy">
+          <div class="gallery-hover-overlay">
+            <span>View Beans</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Preview Overlay -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <img src="" alt="Enlarged gallery view" id="lightbox-img">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="section-container">
+      <div class="section-header align-center">
+        <span class="section-tag">Reviews</span>
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-subtitle">Warm words from our beloved coffee community</p>
+      </div>
+
+      <div class="testimonials-carousel-wrapper">
+        <div class="testimonials-track" id="testimonials-track">
+          <!-- Card 1 -->
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <p class="testimonial-text">"L'Aroma is hands-down the best café in the city. The ambient crackle and steam hiss create such a cozy aesthetic, and the Golden Caramel Latte is sheer perfection."</p>
+            <div class="testimonial-user">
+              <div class="user-info">
+                <h4>Sophia Reynolds</h4>
+                <span>Creative Director</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <p class="testimonial-text">"As a coffee purist, their Chemex pour-over blew me away. The floral notes were bright and beautifully extracted. The interior is stunning and perfect for reading."</p>
+            <div class="testimonial-user">
+              <div class="user-info">
+                <h4>David Vance</h4>
+                <span>Software Architect</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--caramel)"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <p class="testimonial-text">"The sourdough toasts are out of this world and pair beautifully with their matcha latte. It feels premium, spacious, and the service is incredibly warm."</p>
+            <div class="testimonial-user">
+              <div class="user-info">
+                <h4>Marcus Thorne</h4>
+                <span>Food & Travel Blogger</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section (Booking Engine & Custom Table Layout) -->
+  <section id="reservation" class="reservation-section">
+    <div class="section-container">
+      <div class="reservation-grid">
+        <!-- Form Content -->
+        <div class="reservation-form-container">
+          <span class="section-tag">Reserve a Space</span>
+          <h2 class="section-title">Table Booking</h2>
+          <p class="section-desc">Select your desired date, time, and guest count, or choose a custom seating zone on our live map.</p>
+          
+          <form class="booking-form" id="booking-form" onsubmit="handleReservationSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-name">Full Name</label>
+                <input type="text" id="book-name" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="book-email">Email Address</label>
+                <input type="email" id="book-email" required placeholder="john@example.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-date">Select Date</label>
+                <input type="date" id="book-date" required>
+              </div>
+              <div class="form-group">
+                <label for="book-time">Select Time</label>
+                <select id="book-time" required>
+                  <option value="" disabled selected>Select Time Slot</option>
+                  <option value="08:00">08:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="18:00">06:00 PM</option>
+                  <option value="20:00">08:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-guests">Number of Guests</label>
+                <select id="book-guests" required>
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="selected-table-input">Selected Table</label>
+                <input type="text" id="selected-table-input" readonly placeholder="Click a table on the map" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Confirm Reservation
+              <span class="btn-ripple"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Seating Map Grid -->
+        <div class="reservation-map-container">
+          <h3>Interactive Table Layout</h3>
+          <p class="map-hint">Click on a highlighted green table to choose your favorite location:</p>
+          
+          <div class="cafe-map-wrapper">
+            <!-- Simple SVG Map -->
+            <svg class="cafe-map-svg" viewBox="0 0 400 300" id="cafe-map">
+              <!-- Grid lines / Layout -->
+              <rect x="5" y="5" width="390" height="290" rx="10" fill="none" stroke="var(--caramel)" stroke-width="1" opacity="0.3"/>
+              
+              <!-- Entrance and Bar Counter -->
+              <text x="200" y="25" text-anchor="middle" fill="var(--beige)" font-size="12" opacity="0.6">ENTRANCE</text>
+              <rect x="40" y="40" width="320" height="25" rx="5" fill="var(--mocha)" opacity="0.7"/>
+              <text x="200" y="56" text-anchor="middle" fill="var(--cream)" font-size="10" font-weight="600">BAR & ESPRESSO BAR</text>
+              
+              <!-- Fireplace Zone (Bottom Right) -->
+              <circle cx="350" cy="250" r="25" fill="var(--caramel-glow)" opacity="0.1"/>
+              <text x="350" y="253" text-anchor="middle" fill="var(--caramel)" font-size="9" font-weight="600">FIREPLACE</text>
+
+              <!-- Cozy Booths (Left) -->
+              <!-- Table 1 (Booth 1) -->
+              <g class="map-table" data-table-id="Booth A1" data-status="available">
+                <rect class="table-shape" x="30" y="110" width="40" height="40" rx="5"/>
+                <text class="table-label" x="50" y="133">A1</text>
+              </g>
+              <path d="M15 110 L15 150 M85 110 L85 150" stroke="var(--mocha)" stroke-width="6" stroke-linecap="round"/>
+              
+              <!-- Table 2 (Booth 2) -->
+              <g class="map-table" data-table-id="Booth A2" data-status="available">
+                <rect class="table-shape" x="30" y="190" width="40" height="40" rx="5"/>
+                <text class="table-label" x="50" y="213">A2</text>
+              </g>
+              <path d="M15 190 L15 230 M85 190 L85 230" stroke="var(--mocha)" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Window Side (Right) -->
+              <!-- Table 3 (Window C1) -->
+              <g class="map-table" data-table-id="Window C1" data-status="available">
+                <circle class="table-shape" cx="330" cy="110" r="18"/>
+                <text class="table-label" cx="330" cy="110" x="330" y="113">C1</text>
+              </g>
+              <!-- Table 4 (Window C2) -->
+              <g class="map-table" data-table-id="Window C2" data-status="reserved">
+                <circle class="table-shape" cx="330" cy="170" r="18"/>
+                <text class="table-label" cx="330" cy="170" x="330" y="173">C2</text>
+              </g>
+
+              <!-- Center Lounge (B1 & B2) -->
+              <!-- Table 5 (Center B1) -->
+              <g class="map-table" data-table-id="Lounge B1" data-status="available">
+                <rect class="table-shape" x="150" y="130" width="100" height="40" rx="5"/>
+                <text class="table-label" x="200" y="153">B1 (Large)</text>
+              </g>
+              
+              <!-- Table 6 (Center B2) -->
+              <g class="map-table" data-table-id="Fireplace B2" data-status="available">
+                <circle class="table-shape" cx="200" cy="225" r="22"/>
+                <text class="table-label" cx="200" cy="225" x="200" y="228">B2</text>
+              </g>
+            </svg>
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-color available"></span> Available</span>
+              <span class="legend-item"><span class="legend-color reserved"></span> Reserved</span>
+              <span class="legend-item"><span class="legend-color selected"></span> Selected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sliding Shopping Cart Panel -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Coffee Order</h3>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="Close cart">&times;</button>
+    </div>
+    
+    <!-- Cart Items Container -->
+    <div class="cart-items-wrapper" id="cart-items-wrapper">
+      <!-- Empty Cart Message -->
+      <div class="cart-empty-state" id="cart-empty-state">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+          <circle cx="12" cy="12" r="9"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+        </svg>
+        <p>Your cart is empty.</p>
+        <a href="#menu" class="btn btn-small btn-primary" onclick="toggleCartDrawer()">Explore Menu</a>
+      </div>
+      
+      <!-- Cart Items list -->
+      <div class="cart-items-list" id="cart-items-list"></div>
+    </div>
+
+    <!-- Order Summary Drawer Footer -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery / Packaging</span>
+        <span id="cart-packaging">₹40</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+
+      <!-- Checkout Form Panel -->
+      <div class="checkout-form-panel" id="checkout-form-panel">
+        <hr>
+        <h4>Checkout Details</h4>
+        <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)">
+          <div class="form-group">
+            <input type="text" id="checkout-name" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="checkout-phone" placeholder="Phone Number" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="checkout-address" placeholder="Delivery Address / Table Number" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Place Order
+            <span class="btn-ripple"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <a href="#" class="logo footer-logo"><span class="logo-accent">L'</span>Aroma</a>
+          <p>Mastering the art of artisanal coffee roasting and premium service since 2018. Indulge in warm comfort, aesthetic surroundings, and ethically sourced beans.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.166-1.495-.69-2.433-2.878-2.433-4.617 0-3.77 2.733-7.228 7.892-7.228 4.147 0 7.37 2.956 7.37 6.9 0 4.121-2.597 7.433-6.202 7.433-1.212 0-2.355-.63-2.744-1.37l-.749 2.853c-.27 1.04-.997 2.34-1.488 3.14 1.12.345 2.308.533 3.537.533 6.62 0 11.979-5.36 11.979-11.978C24.017 5.37 18.636 0 12.017 0z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Explore</h4>
+          <a href="#menu">Menu</a>
+          <a href="#journey">Journey</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reservation">Book Table</a>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Opening Hours</h4>
+          <p>Monday - Friday<br><strong>07:00 AM - 10:00 PM</strong></p>
+          <p>Saturday - Sunday<br><strong>08:00 AM - 11:00 PM</strong></p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Visit Us</h4>
+          <p>128 Espresso Blvd,<br>Coffee District, NY 10012</p>
+          <p>contact@laromacafe.com<br>+1 (555) 322-8742</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 L'Aroma Café. All Rights Reserved. Crafted with love for coffee lovers. ☕</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Audio Synthesizer, Canvas Rendering & Core Logic Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
